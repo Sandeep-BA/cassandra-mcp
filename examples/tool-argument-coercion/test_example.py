@@ -37,6 +37,13 @@ class Recorded(unittest.TestCase):
         self.assertEqual(rows["items as JSON text"]["strict"]["items"], ["B-12", "B-14"])
         self.assertIs(rows['notify "off"']["default"]["notify_customer"], False)
 
+    def test_gate_refuses_every_row_the_published_schema_rejects(self):
+        for recording in RECORDED.values():
+            for row in recording["rows"]:
+                if not row["schema_accepts"]:
+                    self.assertFalse(row["gate_accepts"], row["case"])
+            self.assertEqual([r["case"] for r in recording["rows"] if r["gate_accepts"]], ["typed"])
+
     def test_schema_accepts_1999_point_0_but_the_gate_does_not(self):
         row = next(r for r in RECORDED["expected-mcp-2.3.0.json"]["rows"] if r["case"] == "amount 1999.0")
         self.assertEqual((row["schema_accepts"], row["gate_accepts"]), (True, False))
