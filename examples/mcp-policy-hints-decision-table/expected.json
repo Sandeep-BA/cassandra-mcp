@@ -1,0 +1,289 @@
+{
+  "table_v1": {
+    "cases_note": {
+      "tool": "cases_note",
+      "enabled": true,
+      "approval": "never",
+      "unsafe_rule": null,
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly"
+      ]
+    },
+    "customers_delete": {
+      "tool": "customers_delete",
+      "enabled": true,
+      "approval": "always",
+      "unsafe_rule": null,
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly"
+      ]
+    },
+    "customers_email": {
+      "tool": "customers_email",
+      "enabled": true,
+      "approval": "when_unsafe",
+      "unsafe_rule": "external-recipient",
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly"
+      ]
+    },
+    "gift_cards_issue": {
+      "tool": "gift_cards_issue",
+      "enabled": false,
+      "approval": "deny",
+      "unsafe_rule": null,
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly",
+        "unknown hitlMode 'HITL_MODE_SOMETIMES': fail closed (deny)"
+      ]
+    },
+    "inventory_adjust": {
+      "tool": "inventory_adjust",
+      "enabled": true,
+      "approval": "always",
+      "unsafe_rule": null,
+      "defaulted": [
+        "toolDisabled",
+        "hitlMode"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly",
+        "approval mode missing or unspecified: local policy applies (always)"
+      ]
+    },
+    "loyalty_adjust": {
+      "tool": "loyalty_adjust",
+      "enabled": true,
+      "approval": "always",
+      "unsafe_rule": null,
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly",
+        "approval only when unsafe, but no local definition of unsafe: approval always"
+      ]
+    },
+    "orders_cancel": {
+      "tool": "orders_cancel",
+      "enabled": false,
+      "approval": "n/a",
+      "unsafe_rule": null,
+      "defaulted": [
+        "hitlMode"
+      ],
+      "findings": [
+        "approval mode missing or unspecified: local policy applies (always)"
+      ]
+    },
+    "orders_get": {
+      "tool": "orders_get",
+      "enabled": true,
+      "approval": "never",
+      "unsafe_rule": null,
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly"
+      ]
+    },
+    "refunds_issue": {
+      "tool": "refunds_issue",
+      "enabled": true,
+      "approval": "when_unsafe",
+      "unsafe_rule": "refund-over-50",
+      "defaulted": [
+        "toolDisabled"
+      ],
+      "findings": [
+        "toolDisabled omitted: enabled by the documented default; write it explicitly"
+      ]
+    }
+  },
+  "decisions_v1": [
+    {
+      "tool": "refunds_issue",
+      "args": {
+        "amount": 24.0,
+        "currency": "INR"
+      },
+      "decision": "allow"
+    },
+    {
+      "tool": "refunds_issue",
+      "args": {
+        "amount": 180.0,
+        "currency": "INR"
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "customers_email",
+      "args": {
+        "to": "geetha@belgavi-books.example"
+      },
+      "decision": "allow"
+    },
+    {
+      "tool": "customers_email",
+      "args": {
+        "to": "someone@elsewhere.example"
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "gift_cards_issue",
+      "args": {
+        "value": 500
+      },
+      "decision": "deny"
+    },
+    {
+      "tool": "orders_cancel",
+      "args": {
+        "order_id": "BB-4102"
+      },
+      "decision": "deny"
+    },
+    {
+      "tool": "loyalty_adjust",
+      "args": {
+        "points": 200
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "inventory_adjust",
+      "args": {
+        "isbn": "978-0-00-100014-2",
+        "delta": -1
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "orders_get",
+      "args": {
+        "order_id": "BB-4102"
+      },
+      "decision": "allow"
+    }
+  ],
+  "diff_v1_to_v2": [
+    {
+      "tool": "customers_delete",
+      "change": "looser",
+      "was": [
+        true,
+        "always"
+      ],
+      "now": [
+        true,
+        "never"
+      ],
+      "review": true
+    },
+    {
+      "tool": "orders_cancel",
+      "change": "looser",
+      "was": [
+        false,
+        "n/a"
+      ],
+      "now": [
+        true,
+        "always"
+      ],
+      "review": true
+    },
+    {
+      "tool": "suppliers_pay",
+      "change": "new tool",
+      "now": [
+        true,
+        "always"
+      ],
+      "review": true
+    }
+  ],
+  "decisions_v2": [
+    {
+      "tool": "refunds_issue",
+      "args": {
+        "amount": 24.0,
+        "currency": "INR"
+      },
+      "decision": "allow"
+    },
+    {
+      "tool": "refunds_issue",
+      "args": {
+        "amount": 180.0,
+        "currency": "INR"
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "customers_email",
+      "args": {
+        "to": "geetha@belgavi-books.example"
+      },
+      "decision": "allow"
+    },
+    {
+      "tool": "customers_email",
+      "args": {
+        "to": "someone@elsewhere.example"
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "gift_cards_issue",
+      "args": {
+        "value": 500
+      },
+      "decision": "deny"
+    },
+    {
+      "tool": "orders_cancel",
+      "args": {
+        "order_id": "BB-4102"
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "loyalty_adjust",
+      "args": {
+        "points": 200
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "inventory_adjust",
+      "args": {
+        "isbn": "978-0-00-100014-2",
+        "delta": -1
+      },
+      "decision": "ask a person"
+    },
+    {
+      "tool": "orders_get",
+      "args": {
+        "order_id": "BB-4102"
+      },
+      "decision": "allow"
+    }
+  ]
+}
