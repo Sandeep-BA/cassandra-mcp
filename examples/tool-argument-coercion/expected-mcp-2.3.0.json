@@ -1,0 +1,307 @@
+{
+  "mcp": "2.3.0",
+  "pydantic": "2.14.4",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "title": "Order Id",
+        "type": "integer"
+      },
+      "amount_cents": {
+        "title": "Amount Cents",
+        "type": "integer"
+      },
+      "notify_customer": {
+        "title": "Notify Customer",
+        "type": "boolean"
+      },
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Items",
+        "type": "array"
+      }
+    },
+    "required": [
+      "order_id",
+      "amount_cents",
+      "notify_customer",
+      "items"
+    ],
+    "title": "issue_refundArguments"
+  },
+  "rows": [
+    {
+      "case": "typed",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": true,
+      "gate_accepts": true,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      }
+    },
+    {
+      "case": "strings for every scalar",
+      "args": {
+        "order_id": "7781",
+        "amount_cents": "1999",
+        "notify_customer": "yes",
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "notify \"no\"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": "no",
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": false,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "notify \"off\"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": "off",
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": false,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "notify \"0\"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": "0",
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": false,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "notify \"maybe\"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": "maybe",
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": "validation error",
+      "strict": "validation error"
+    },
+    {
+      "case": "amount 1999.0",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999.0,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": true,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "amount 19.99",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 19.99,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": "validation error",
+      "strict": "validation error"
+    },
+    {
+      "case": "amount \"19.99\"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": "19.99",
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": "validation error",
+      "strict": "validation error"
+    },
+    {
+      "case": "amount \" 1999 \"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": " 1999 ",
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "amount \"1_999\"",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": "1_999",
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12"
+        ]
+      },
+      "strict": "validation error"
+    },
+    {
+      "case": "items as JSON text",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": "[\"B-12\", \"B-14\"]"
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12",
+          "B-14"
+        ]
+      },
+      "strict": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": [
+          "B-12",
+          "B-14"
+        ]
+      }
+    },
+    {
+      "case": "items as one string",
+      "args": {
+        "order_id": 7781,
+        "amount_cents": 1999,
+        "notify_customer": true,
+        "items": "B-12"
+      },
+      "schema_accepts": false,
+      "gate_accepts": false,
+      "default": "validation error",
+      "strict": "validation error"
+    }
+  ]
+}
